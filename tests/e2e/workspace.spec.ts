@@ -2,11 +2,7 @@ import { expect, test } from '@playwright/test';
 
 async function replaceEditorContent(page: import('@playwright/test').Page, content: string): Promise<void> {
 	const editor = page.locator('.cm-content');
-	if (content.length < 10_000) {
-		await editor.fill(content);
-		return;
-	}
-
+	// Not fill(): the live preview hides Markdown markers, and in WebKit fill() can leave a hidden '# ' behind.
 	await editor.click();
 	await page.keyboard.press(process.platform === 'darwin' ? 'Meta+A' : 'Control+A');
 	await page.keyboard.press('Backspace');
