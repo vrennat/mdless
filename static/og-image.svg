@@ -1,0 +1,22 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#1d2021"/>
+
+  <!-- mdless logo -->
+  <text x="600" y="260" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="160" font-weight="900" fill="#ebdbb2">mdless</text>
+
+  <!-- Tagline -->
+  <text x="600" y="380" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="48" font-weight="700" fill="#a89984">Instant markdown sharing</text>
+
+  <!-- Subtitle -->
+  <text x="600" y="450" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="400" fill="#7c6f64">Just paste and share</text>
+
+  <!-- Subtle accent line -->
+  <rect x="500" y="490" width="200" height="4" rx="2" fill="#fe8019"/>
+</svg>

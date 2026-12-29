@@ -1,0 +1,38 @@
+{
+  "name": "mdless",
+  "short_name": "mdless",
+  "description": "A fast, free markdown pager for the web. Paste markdown, get a shareable link.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1d2021",
+  "background_color": "#1d2021",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "text": "content",
+      "title": "title",
+      "files": [
+        {
+          "name": "file",
+          "accept": ["text/*", ".md", ".txt", ".markdown", "text/plain", "text/markdown"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Don't index raw endpoints or API
+Disallow: /raw/
+Disallow: /api/
+Disallow: /health
+
+# Paste pages use <meta name="robots" content="noindex, nofollow"> for SEO protection
+# robots.txt cannot pattern-match dynamic slug URLs
+
+Sitemap: https://mdless.net/sitemap.xml

@@ -1,0 +1,57 @@
+name = "mdless"
+main = ".svelte-kit/cloudflare/_worker.js"
+assets = { directory = ".svelte-kit/cloudflare", binding = "ASSETS" }
+compatibility_date = "2026-07-19"
+compatibility_flags = ["nodejs_compat"]
+
+# Workers configuration
+workers_dev = true
+minify = true
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "mdless-db"
+database_id = "5ab93ad7-39d9-4b8a-9929-3f0fdb588790"
+
+# R2 Bucket for markdown content
+[[r2_buckets]]
+binding = "CONTENT"
+bucket_name = "mdless-content"
+
+[[send_email]]
+name = "EMAIL"
+
+[vars]
+ENVIRONMENT = "production"
+APP_ORIGIN = "https://mdless.net"
+EMAIL_FROM = "auth@mdless.net"
+
+# Observability - logging and traces
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+# Local development with wrangler dev
+[env.dev]
+workers_dev = true
+
+[env.dev.vars]
+ENVIRONMENT = "development"
+
+# Preview/staging environment
+[env.preview]
+name = "mdless-preview"
+workers_dev = true
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "mdless-db-preview"
+database_id = "placeholder-update-after-creation"
+
+[[env.preview.r2_buckets]]
+binding = "CONTENT"
+bucket_name = "mdless-content-preview"
+
+[env.preview.vars]
+ENVIRONMENT = "preview"
